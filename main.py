@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Deliver the wordless standoff artwork to the output folder.
+"""Wordless Standoff entry runner.
 
-The picture itself ships beside this script as entry.png; running the
-script simply places a byte-for-byte copy where the bounty expects it.
+Copies the bundled standoff artwork (entry.png, sitting beside this
+script) into /output/entry.png so the harness can collect it.
+Standard library only; no image processing happens here.
 """
 
 import shutil
@@ -13,26 +14,39 @@ from pathlib import Path
 def main() -> int:
     here = Path(__file__).resolve().parent
     artwork = here / "entry.png"
+    destination_dir = Path("/output")
+    destination = destination_dir / "entry.png"
+
     if not artwork.is_file():
         print(
-            "the duel cannot start: entry.png is not sitting next to main.py, "
-            "so there is nothing to hand over",
+            "The rug is bare: no standoff artwork is parked beside "
+            "this script, so there is nothing to hand over.",
             file=sys.stderr,
         )
         return 1
     if artwork.stat().st_size == 0:
         print(
-            "entry.png arrived empty, like a holster with no revolver in it; "
-            "refusing to deliver a blank standoff",
+            "The sock wins by default: the artwork file beside this "
+            "script is hollow (zero bytes) and cannot be entered.",
             file=sys.stderr,
         )
         return 1
 
-    destination_dir = Path("/output")
     destination_dir.mkdir(parents=True, exist_ok=True)
-    destination = destination_dir / "entry.png"
     shutil.copyfile(artwork, destination)
-    print(f"wrote {destination} ({destination.stat().st_size} bytes)")
+
+    copied = destination.stat().st_size
+    if copied != artwork.stat().st_size:
+        print(
+            "Duel interrupted mid-copy: the delivered artwork is "
+            f"{copied} bytes but the original is "
+            f"{artwork.stat().st_size} bytes, so this run fails "
+            "instead of entering a truncated image.",
+            file=sys.stderr,
+        )
+        return 1
+
+    print(f"Standoff delivered: {destination} ({copied} bytes, size verified)")
     return 0
 
 

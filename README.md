@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/boboiday/vacuum-sock-standoff-20261226/rank.svg)](https://make.fun/bounty/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a)
 [![reward](https://make.fun/badge/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/boboiday/vacuum-sock-standoff-20261226/reward.svg)](https://make.fun/bounty/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a)
 
-High noon on the living-room rug: a cowboy-hatted robot vacuum, side brush raised like a hovering gun hand and sweat beading on its sensor eye, faces down one lone striped sock standing stiff with its toe planted like a boot. A dust-bunny tumbleweed drifts between them. No words — the standoff says it all. `main.py` copies the shipped `entry.png` artwork to `/output/entry.png`.
+A wordless visual-comedy standoff: a cowboy-hatted robot vacuum faces down one stubborn striped sock in a high-noon duel across a living-room rug, a dust-bunny tumbleweed rolling between them — no text anywhere in the image. Running `main.py` copies the bundled `entry.png` artwork to `/output/entry.png` for the harness to collect.
 
 ## Run it
 
